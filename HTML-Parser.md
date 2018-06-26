@@ -9,6 +9,7 @@ In many institutions and hospitals, the medical reports are stored in html forma
 * returns for each document a dictionnary where keys are section names and values are sections content.
 
 All this is wrapped up in `parser.ReportsParser` object for convenience. This transformer is compatible with scikit-learn [Pipeline API](http://scikit-learn.org/stable/modules/pipeline.html#pipeline) so it is easy to combine it wit other transformers. 
+
 Note that you can gridsearch the hyperparameters of `ReportsParser`, to find for instance, the best sections of the reports, using sklearn's [GridSearch](http://scikit-learn.org/stable/modules/grid_search.html#grid-search)
 
 
