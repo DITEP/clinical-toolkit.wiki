@@ -42,6 +42,17 @@ Then for each row of this df, `Folder.transform` method creates `p` rows in a ne
 This transformation is highly memory-consuming but it enables easy concatenation of dataframes that contains very various parameters (this way, you can mix text and numeric features for instance). Moreover, it enables having for each patient (of key (id1, id2)), his medical timeline available for further analysis.
 
 
-
-
 ## Unfold
+One the dataset has been folded, as described in section above, the last part of preprocessing is the transformation of the timeline into a feature matrix. 
+This step consists in:
+* filtering the dataset using `date` column depending on your task
+* vectorizing text and categorical features
+* merging all into a feature matrix of shape `(n, p)` where `n` is the number of samples and `p` the features.
+
+To proceed, the function `transform_and_label` performs an unsupervised transformation of a given feature (text vectorization for instance) and imputes each transformed vector to the dataframe.
+After using it on all the non-numerical features, your dataset should only contain numeric values, now is the time to group them with `Unfolder` object.
+
+`Unfolder.unfold` groups all the features by `(key1, key2, date)` so that you keep the temporal information if you intend to do predictions in a sequential way.
+
+
+
