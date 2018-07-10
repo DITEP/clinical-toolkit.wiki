@@ -19,10 +19,10 @@ Note that you can gridsearch the hyperparameters of `ReportsParser`, to find for
 
 A sample of a typical html report is given [here](https://github.com/DITEP/processing-toolbox/blob/master/data/report_example.html), to help understand the format and also for testing purpose.
 
-The method `ReportsParser.transform` performs its action using the built-in python `multiprocess` library, which can be controlled by the `n_jobs` attribute. Therefore, it performs best on a machine with several CPUs.
-
 
 However, some reports might not be as structured as this one, and therefore can not be parsed with BeautifulSoup. In that case, set the parameter `headers` to `None` in `ReportsParser` and the parser fetches all the text in the document.
+
+The method `ReportsParser.transform` performs its action using the built-in python `multiprocess` library, which can be controlled by the `n_jobs` attribute. Therefore, it performs best on a machine with several CPUs.
 
 
 
