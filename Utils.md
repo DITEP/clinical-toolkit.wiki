@@ -1,7 +1,7 @@
 This module contains scripts that are not directly related to a preprocessing step.
 
 ## Connection
-`connection` is the script that is intended to facilitate the manipulation of data in a remote SQL database. The default is a MySQL connection with PyMySQL dialect for connection. See the [SQLAlchemy documentation](http://docs.sqlalchemy.org/en/latest/dialects/mysql.html) for more details about connection engines. 
+`connection` is the script that is intended to facilitate the manipulation of data in a remote SQL database. The default is a MySQL connection with PyMySQL dialect. See the [SQLAlchemy documentation](http://docs.sqlalchemy.org/en/latest/dialects/mysql.html) for more details about connection engines. 
 The most important function in the script is `get_engine` since `sql2df` is merely a re-wrotten version if `pandas.read_sql_table`. It is mostly made to help understand how the connection engine works.
 
 Note that pandas API has various functions to read and write directly on a remote database if you give it the appopriate SQLAlchemy engine.
@@ -10,7 +10,7 @@ Note that pandas API has various functions to read and write directly on a remot
 
 
 ## Outliers
-In a clinical context, it is frequent that the registration of patient data is done in a hurry which results in mistypes values. As a consequence some measurements are far outside the clinically normal range (it is generally is misplaced floating decimal).
+In a clinical context, it is frequent that the registration of patient data is done in a hurry which results in mistyped values. As a consequence some measurements are far outside the clinically normal range (it is generally due to a misplaced floating decimal).
 `outliers` is intended to find those values and replace them by normal ones. 
 
 To do so, `impute_df` takes as parameters a pandas DataFrame and the path to a dictionnary (sample dictionnary available [here](https://github.com/DITEP/processing-toolbox/blob/master/preprocessing/utils/tests/bounds_test.txt)).
@@ -19,7 +19,7 @@ The imputing of missing values is done this way:
 * if a value in the column is not between the range defined by the first two values of the dictionnary key, it is declared as outlier
 * the outlier value is either replaces by the mean of the column, or by the third value of the dictionary
 
-In our [sample](https://github.com/DITEP/processing-toolbox/blob/master/preprocessing/utils/tests/bounds_test.txt) dictionnary for unit testing.
+A [sample](https://github.com/DITEP/processing-toolbox/blob/master/preprocessing/utils/tests/bounds_test.txt) dictionnary is available for unit testing and to help understand the functionning of the script.
 The normal range of `col1` feature is [0, 1], and the outliers will be replaced by mean. 
 Wheras `col3` range is [5, 10], and the outliers are replaced by 6.
 
@@ -29,8 +29,10 @@ Usually, imputing wrong entries by mean value is efficient, but if a column in y
 in future versions, the best would be to impute values (in particular for vital signs) that are dependant of the age of the patient for more accurate imputing.
 
 
+<br><br>
+<b>
 The following two scripts are intended to be used with each other. Their objective is to ease the manipulation of features that come from various sources. 
-
+</b>
 
 ## Fold
 The script is summed up into a single `Folder` object, it takes as parameters two identification keys, a list of feature columns and a date column. 
